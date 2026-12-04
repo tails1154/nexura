@@ -1,7 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900" role="application" aria-label="Nexura OS">
-  <rect width="1440" height="900" fill="#152322"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="application" aria-label="Nexura OS">
   <foreignObject x="0" y="0" width="1440" height="900">
-    <iframe xmlns="http://www.w3.org/1999/xhtml" src="https://cdn.jsdelivr.net/gh/tails1154/nexura@main/index.html?v=6500e87" title="Nexura OS" style="width:100%;height:100%;border:0;display:block" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+    <div xmlns="http://www.w3.org/1999/xhtml" class="nexura-root" style="width:100%;height:100%;display:flex;overflow:hidden;background:#f5eee9;">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tails1154/nexura@main/styles.css?v=2" />
+      <aside class="dock">
+        <div class="brand"><span class="mark"><i></i><i></i><i></i></span><span><b>NEXURA</b><small>OS</small></span></div>
+        <div class="dock-label">Workspace</div>
+        <button class="dock-item active" data-app="home"><span>⌗</span>Overview</button>
+        <button class="dock-item" data-app="browser"><span>◉</span>Browser<i class="online"></i></button>
+        <button class="dock-item" data-app="chat"><span>◌</span>Live chat</button>
+        <div class="dock-spacer"></div>
+        <div class="connection"><i></i><span><b id="connection-label">Connecting</b><small id="endpoint-label">finding endpoint</small></span></div>
+      </aside>
+      <main class="workspace">
+        <header><div class="crumb">NEXURA <span>/</span> <b id="page-title">Overview</b></div><div class="privacy"><i></i> PRIVATE SESSION</div></header>
+        <section id="home" class="view active"><div class="hero"><div><p class="eyebrow">PRIVATE WORKSPACE · READY</p><h1>Your web,<br /><em>on your terms.</em></h1><p class="sub">A calm browser workspace with your session controls, live services, and private tools in one place.</p><button class="launch" data-app="browser">Open private browser <b>↗</b></button></div><div class="orbit"><div class="ring one"></div><div class="ring two"></div><div class="core">◈<small>PRIVATE</small></div><label>SESSION<br /><b>ENCRYPTED</b></label></div></div><div class="apps-title">Apps <i></i><small>1 available · more coming soon</small></div><div class="apps"><button class="app-card" data-app="browser"><span class="app-icon">◉</span><span><b>Browser</b><small>Scramjet privacy session</small></span><strong>↗</strong></button><button class="app-card" data-app="chat"><span class="app-icon teal">◌</span><span><b>Live chat</b><small>Nexura internal service</small></span><strong>↗</strong></button><div class="app-card muted"><span class="app-icon plus">＋</span><span><b>More soon</b><small>New apps are on the way</small></span></div></div><p class="note">ⓘ <b>Privacy note</b> Nexura routes browser traffic through your configured server and relay.</p></section>
+        <section id="browser" class="view browser-view"><div class="browser-head"><button id="back">‹</button><button id="forward">›</button><input id="address" value="https://google.com" spellcheck="false" /><button id="go">Go</button></div><div id="browser-stage" class="browser-stage"><div class="browser-empty"><span>◉</span><b>Private browser</b><small>Enter a URL above to begin a session.</small></div></div></section>
+        <section id="chat" class="view chat-view"><div class="chat-card"><p class="eyebrow">NEXURA://CHAT</p><h2>Live chat</h2><p>This internal app is served by the Nexura server over the same WebSocket session.</p><div class="chat-log" id="chat-log"><div class="message">Nexura connection ready.</div></div><form id="chat-form"><input id="chat-input" placeholder="Write a message..." /><button>Send</button></form></div></section>
+        <div id="fatal" class="fatal" hidden="hidden"><h2>No endpoint worked!</h2><p>Cannot use Nexora!</p></div>
+      </main>
+      <script type="module" src="https://cdn.jsdelivr.net/gh/tails1154/nexura@main/client.js?v=2"></script>
+    </div>
   </foreignObject>
 </svg>
