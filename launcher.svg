@@ -2,6 +2,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900" role="application" aria-label="Nexura OS">
   <rect width="1440" height="900" fill="#152322"/>
   <foreignObject x="0" y="0" width="1440" height="900">
-    <iframe xmlns="http://www.w3.org/1999/xhtml" src="https://cdn.jsdelivr.net/gh/tails1154/nexura@main/index.html" title="Nexura OS" style="width:100%;height:100%;border:0;display:block" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+    <iframe xmlns="http://www.w3.org/1999/xhtml" src="https://cdn.jsdelivr.net/gh/tails1154/nexura@main/index.html?v=6500e87" title="Nexura OS" style="width:100%;height:100%;border:0;display:block" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
   </foreignObject>
 </svg>
