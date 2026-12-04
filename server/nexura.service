@@ -6,8 +6,8 @@ Wants=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=/home/tails1154/nexora
-Environment=NEXURA_PORT=4141
-Environment=SCRAMJET_ORIGIN=http://127.0.0.1:4142
+Environment=NEXURA_PORT=5435
+Environment=SCRAMJET_ORIGIN=http://127.0.0.1:4141
 ExecStart=/home/tails1154/nexora/.venv/bin/python -m server.main
 Restart=on-failure
 RestartSec=3
