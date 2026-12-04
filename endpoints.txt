@@ -1,0 +1,2 @@
+# One Nexura WebSocket endpoint per line.
+# The client tries wss://nexura.tails1154.com/ws first, then these entries.

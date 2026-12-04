@@ -1,0 +1,16 @@
+[Unit]
+Description=Nexura WebSocket gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/nexura
+Environment=NEXURA_PORT=5435
+Environment=SCRAMJET_ORIGIN=http://127.0.0.1:4141
+ExecStart=/usr/bin/python3 -m server.main
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
