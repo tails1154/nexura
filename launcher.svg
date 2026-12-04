@@ -19,7 +19,7 @@
         <section id="chat" class="view chat-view"><div class="chat-card"><p class="eyebrow">NEXURA://CHAT</p><h2>Live chat</h2><p>This internal app is served by the Nexura server over the same WebSocket session.</p><div class="chat-log" id="chat-log"><div class="message">Nexura connection ready.</div></div><form id="chat-form"><input id="chat-input" placeholder="Write a message..." /><button>Send</button></form></div></section>
         <div id="fatal" class="fatal" hidden="hidden"><h2>No endpoint worked!</h2><p>Cannot use Nexora!</p></div>
       </main>
-      <script type="module" src="https://cdn.jsdelivr.net/gh/tails1154/nexura@main/client.js?v=2"></script>
+      <script src="https://cdn.jsdelivr.net/gh/tails1154/nexura@main/client.js?v=3"></script>
     </div>
   </foreignObject>
 </svg>
