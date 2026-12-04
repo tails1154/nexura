@@ -52,12 +52,33 @@ function sendGet(url) {
   socket.send(`GET ${url}\r\nHost: nexura\r\n\r\n`);
 }
 
+function connectedHttpBase() {
+  if (!activeEndpoint) return window.location.origin;
+  const url = new URL(activeEndpoint);
+  url.protocol = url.protocol === "wss:" ? "https:" : "http:";
+  url.pathname = "";
+  url.search = "";
+  url.hash = "";
+  return url.origin;
+}
+
+function resolveServerUrl(value) {
+  try {
+    return new URL(value, `${connectedHttpBase()}/`).toString();
+  } catch {
+    return `${connectedHttpBase()}/${String(value).replace(/^\//, "")}`;
+  }
+}
+
 function handleServerMessage(raw) {
   const body = raw.split(/\r?\n\r?\n/)[1] || raw;
   try {
     const message = JSON.parse(body);
     if (message.proxy_url) {
-      $("browser-stage").innerHTML = `<iframe title="Private browser" src="${message.proxy_url}"></iframe>`;
+      const frame = document.createElement("iframe");
+      frame.title = "Private browser";
+      frame.src = resolveServerUrl(message.proxy_url);
+      $("browser-stage").replaceChildren(frame);
     }
     if (message.html) $("browser-stage").innerHTML = message.html;
     if (message.message) addChatMessage(message.message);
