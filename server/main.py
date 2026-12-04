@@ -1,14 +1,24 @@
 import asyncio
 import json
 import os
+from pathlib import Path
 from aiohttp import ClientSession, ClientTimeout, WSMsgType, web
 
 PORT = int(os.getenv("NEXURA_PORT", "5435"))
 SCRAMJET_ORIGIN = os.getenv("SCRAMJET_ORIGIN", "http://127.0.0.1:4141").rstrip("/")
+ROOT = Path(__file__).resolve().parent.parent
 
 
 async def health(_: web.Request) -> web.Response:
     return web.json_response({"status": "ok", "service": "nexura", "scramjet": SCRAMJET_ORIGIN})
+
+
+async def static_file(request: web.Request) -> web.StreamResponse:
+	name = request.match_info["name"]
+	allowed = {"launcher.svg", "index.html", "client.js", "styles.css", "endpoints.txt"}
+	if name not in allowed:
+		raise web.HTTPNotFound()
+	return web.FileResponse(ROOT / name)
 
 
 async def proxy_scramjet(request: web.Request) -> web.StreamResponse:
@@ -53,6 +63,8 @@ async def create_app() -> web.Application:
     app["http"] = ClientSession(timeout=ClientTimeout(total=30))
     app.router.add_get("/health", health)
     app.router.add_get("/ws", socket_handler)
+    app.router.add_get("/", lambda _: web.FileResponse(ROOT / "index.html"))
+    app.router.add_get("/{name:launcher\\.svg|index\\.html|client\\.js|styles\\.css|endpoints\\.txt}", static_file)
     app.router.add_route("*", "/sj/{path:.*}", proxy_scramjet)
     return app
 
