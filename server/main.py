@@ -15,10 +15,18 @@ async def health(_: web.Request) -> web.Response:
 
 async def static_file(request: web.Request) -> web.StreamResponse:
 	name = request.match_info["name"]
-	allowed = {"launcher.svg", "index.html", "client.js", "styles.css", "endpoints.txt"}
+	allowed = {"launcher.svg", "index.html", "client.js", "styles.css", "endpoints.txt", "sw.js"}
 	if name not in allowed:
 		raise web.HTTPNotFound()
-	return web.FileResponse(ROOT / name)
+	response = web.FileResponse(ROOT / name)
+	response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+	return response
+
+
+async def index_file(_: web.Request) -> web.StreamResponse:
+	response = web.FileResponse(ROOT / "index.html")
+	response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+	return response
 
 
 async def proxy_scramjet(request: web.Request) -> web.StreamResponse:
@@ -63,8 +71,8 @@ async def create_app() -> web.Application:
     app["http"] = ClientSession(timeout=ClientTimeout(total=30))
     app.router.add_get("/health", health)
     app.router.add_get("/ws", socket_handler)
-    app.router.add_get("/", lambda _: web.FileResponse(ROOT / "index.html"))
-    app.router.add_get("/{name:launcher\\.svg|index\\.html|client\\.js|styles\\.css|endpoints\\.txt}", static_file)
+    app.router.add_get("/", index_file)
+    app.router.add_get("/{name:launcher\\.svg|index\\.html|client\\.js|styles\\.css|endpoints\\.txt|sw\\.js}", static_file)
     app.router.add_route("*", "/sj/{path:.*}", proxy_scramjet)
     return app
 

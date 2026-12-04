@@ -6,6 +6,12 @@ let activeEndpoint;
 const $ = (id) => document.getElementById(id);
 const setConnection = (label, endpoint = "") => { $("connection-label").textContent = label; $("endpoint-label").textContent = endpoint; };
 
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((registrations) => {
+    registrations.forEach((registration) => registration.unregister());
+  }).catch(() => {});
+}
+
 function endpointValue(line) {
   line = line.trim();
   if (!line || line.startsWith("#")) return null;
